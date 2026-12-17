@@ -150,6 +150,14 @@ h3{font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--teal);font-weight:
 .cy-step .cy-n{transition:transform .25s ease}.cy-step:hover .cy-n,.cy-step:focus-visible .cy-n{transform:scale(1.12)}
 @media(prefers-reduced-motion:reduce){.cy-step,.cy-step .cy-n{transition:none}.cy-step:hover,.cy-step:focus-visible{transform:none}}
 .cy-step b{color:var(--teal);font-size:17px}
+.cy-phcap{margin:20px 0 8px;font:600 11px var(--head);letter-spacing:.08em;text-transform:uppercase;color:#555}
+.cy-bar{display:none;align-items:center;justify-content:center;height:30px;border-radius:99px;font:700 12px var(--head);letter-spacing:.04em;grid-row:1}
+.cy-b0{background:#A9D8D9;color:#00494B}.cy-b1{background:#3A9496;color:#fff}.cy-b2{background:#00494B;color:#fff}
+.cy-ph{display:inline-block;align-self:flex-start;margin-top:auto;font:600 11px var(--head);padding:3px 9px;border-radius:99px}
+.cy-step.ph0 .cy-ph{background:#A9D8D9;color:#00494B}.cy-step.ph1 .cy-ph{background:#3A9496;color:#fff}.cy-step.ph2 .cy-ph{background:#00494B;color:#fff}
+@media(min-width:1100px){.cy-flow{row-gap:10px}.cy-bar{display:flex}.cy-step{grid-row:2}.cy-ph{display:none}}
+@media(max-width:1099px){.cy-phcap{display:none}}
+
 .cy-n{font:700 13px var(--head);color:#fff;background:var(--teal);border-radius:99px;width:28px;height:28px;display:grid;place-items:center;flex:none}
 .cy-n.big{width:44px;height:44px;font-size:20px}
 .cy-head{display:flex;gap:16px;align-items:flex-start;margin:24px 0 22px}
@@ -516,9 +524,9 @@ function cyChips(){
 function renderCy(){
   cyChips();const el=$('#cy-body');let h='';
   if(cysel===0){
-    h+='<p class="lead" style="margin:18px 0 6px">Every CoBE project moves through the same stages. Choose a stage to see what happens, who does what, the tools to use and how to know you are ready to move on.</p>';
-    h+='<div class="cy-flow">'+CY.map((p,i)=>'<button class="cy-step" data-i="'+(i+1)+'"><span class="cy-n">'+(i+1)+'</span><b>'+p.n+'</b><span>'+p.goal.split('. ')[0].replace(/\.$/,'')+'.</span></button>').join('')+'</div>';
-    h+='<details class="cy-tpl"><summary>How these stages line up with other CoBE names (proposed, to confirm)</summary><div class="cy-tbl"><table><thead><tr><th>Project stage</th><th>Progressing Through Projects deck</th><th>Progress report</th><th>SharePoint folder</th></tr></thead><tbody>'+CYX.xwalk.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
+    h+='<p class="lead" style="margin:18px 0 6px">Every CoBE project moves through the same stages. Choose a stage to see what happens, who does what, the tools to use and how to know you are ready to move on. The bar above the stages shows the three phases used in the progress report.</p>';
+    const PH=[0,1,1,2,2,-1],PN=['Discovery','Research','Solutions'];
+    h+='<p class="cy-phcap">Progress report phases</p><div class="cy-flow"><div class="cy-bar cy-b0" style="grid-column:1/2">Discovery</div><div class="cy-bar cy-b1" style="grid-column:2/4">Research</div><div class="cy-bar cy-b2" style="grid-column:4/6">Solutions</div>'+CY.map((p,i)=>'<button class="cy-step'+(PH[i]>=0?' ph'+PH[i]:'')+'" data-i="'+(i+1)+'"><span class="cy-n">'+(i+1)+'</span><b>'+p.n+'</b><span>'+p.goal.split('. ')[0].replace(/\.$/,'')+'.</span>'+(PH[i]>=0?'<span class="cy-ph">Phase: '+PN[PH[i]]+'</span>':'')+'</button>').join('')+'</div>';
     h+='<p class="cy-note"><span class="addpill">Suggested addition</span> marks material that comes from outside research. Everything else comes from CoBE\u2019s own training materials.</p>';
   }else if(cysel>=1&&cysel<=CY.length){
     const p=CY[cysel-1];
