@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoBE Resource Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan: Coastal Carolina page language. Teal header bar, pale teal title band with big teal Montserrat title, white content, teal gradient card band, bronze buttons, Crimson Pro headings on teal. */
 :root{--teal:#006F71;--deep:#00494B;--tint:#F2F8F8;--bronze:#9E7750;--ink:#1a1a1a;--line:#CFE0E0;--head:'Montserrat',system-ui,sans-serif;--serif:'Crimson Pro',Georgia,serif;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--head);font-size:17px;line-height:1.6}
+body{margin:0;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--head);font-size:18px;line-height:1.556}
 a{color:var(--teal)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -41,9 +41,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </ul></div></nav>
 
 <style>
-.hero{background:var(--tint);padding:56px 0 40px}
-.hero h1{margin:0 0 18px;color:var(--teal);font-weight:700;font-size:clamp(34px,6vw,64px);line-height:1.08;text-wrap:balance}
-.crumbs{font-size:14px;font-weight:600;color:var(--teal);margin:0}
+.hero{background:rgba(0,111,113,.05);padding:56px 0 40px}
+.hero h1{margin:0 0 18px;color:var(--teal);font-weight:700;font-size:clamp(34px,6vw,64px);line-height:1.1;text-wrap:balance}
+.crumbs{font-size:16px;font-weight:700;color:var(--teal);margin:0}
 .crumbs span{opacity:.5;margin:0 6px}
 .lead{max-width:760px;margin:0 0 0;font-size:18px}
 .sample{display:inline-block;margin:0 0 16px;padding:3px 10px;border:1px solid var(--bronze);color:var(--bronze);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:3px}
@@ -59,10 +59,10 @@ main section.view{display:none}
 main section.view.on{display:block}
 h2.sec{font-size:30px;line-height:1.2;margin:48px 0 18px;color:var(--teal);font-weight:700}
 h2.sec:first-child{margin-top:0}
-h3{font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--teal);font-weight:600}
+h3{font-size:24px;line-height:1.45;margin:0 0 8px;color:var(--teal);font-weight:600}
 .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .card{border:1px solid var(--line);border-radius:4px;background:#fff;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.card p{margin:0;font-size:15px}
+.card p{margin:0;font-size:16px}
 .meta{font-size:13px;color:#4a5b5c;font-weight:500}
 .btn{display:inline-block;background:var(--bronze);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:3px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;align-self:flex-start}
 .btn:hover{background:#86633f}
@@ -72,10 +72,26 @@ h3{font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--teal);font-weight:
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .chip{border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:600 13px var(--head);padding:7px 14px;border-radius:99px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--teal);color:#fff}
-#cy-chips{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:6px}
-#cy-chips .chip{white-space:nowrap;padding:7px 10px;font-size:12px;flex:0 0 auto}
-@media(min-width:561px) and (max-width:1199px){#cy-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#cy-chips .chip{text-align:center;padding:9px 10px;font-size:13px}}
-@media(max-width:560px){#cy-chips{justify-content:flex-start;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#cy-chips .chip{font-size:13px;padding:7px 12px}}
+#cy-chips{display:block;margin-top:4px}
+.cy-stw{overflow-x:auto;padding:6px 0 6px;-webkit-overflow-scrolling:touch}
+.cy-st{display:flex;align-items:flex-start;position:relative;min-width:620px}
+.cy-st:before,.cy-st:after{content:"";position:absolute;top:15px;left:calc(100%/14);height:3px;border-radius:2px}
+.cy-st:before{right:calc(100%/14);background:#D5E3E3}
+.cy-st:after{width:calc((100% - 100%/7)*var(--p));background:#006F71;transition:width .35s ease}
+.cy-sp{all:unset;display:block;box-sizing:border-box;flex:1 1 0;min-width:0;align-self:flex-start;text-align:center;cursor:pointer;position:relative;z-index:1;padding:0 4px}
+.cy-d{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:#fff;border:2px solid #BBD2D2;color:#5E7B7B;font:600 13px var(--head);transition:all .25s ease}
+.cy-sl{display:block;min-height:33px;text-wrap:balance;font:600 12.5px/1.3 var(--head);color:#5E6B6B;transition:color .2s}
+.cy-sp.past .cy-d{background:#006F71;border-color:#006F71;color:#fff}
+.cy-sp[aria-pressed="true"] .cy-d{background:#006F71;border-color:#006F71;color:#fff;box-shadow:0 0 0 5px rgba(0,111,113,.16)}
+.cy-sp[aria-pressed="true"] .cy-sl{color:#006F71}
+.cy-sp:hover .cy-d,.cy-sp:focus-visible .cy-d{border-color:#006F71;transform:scale(1.06)}
+.cy-sp:hover .cy-sl{color:#006F71}
+.cy-sp:focus-visible .cy-d{box-shadow:0 0 0 3px rgba(0,111,113,.35)}
+.cy-xt{display:flex;gap:22px;justify-content:flex-end;margin-top:6px}
+.cy-xt button{all:unset;cursor:pointer;font:600 13px var(--head);color:#5E6B6B;padding:4px 0;border-bottom:2px solid transparent}
+.cy-xt button:hover{color:#006F71}
+.cy-xt button[aria-pressed="true"]{color:#006F71;border-bottom-color:#9E7750}
+@media(prefers-reduced-motion:reduce){.cy-st:after,.cy-d{transition:none}}
 
 .tagpill{display:inline-block;background:var(--tint);color:var(--deep);border:1px solid var(--line);font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
 .tools{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:0 0 22px}
@@ -142,20 +158,28 @@ h3{font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--teal);font-weight:
 </style>
 <style>
 .cy-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0 22px}
-@media(min-width:1100px){.cy-flow{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.cy-step{min-height:300px}.cy-step b{font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.cy-step{padding:18px 14px}.cy-step>span:last-child{font-size:13.5px}}
+@media(min-width:1100px){.cy-flow{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.cy-step{min-height:300px}.cy-step b{font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}.cy-step{padding:18px 14px}.cy-step>.cy-gd{font-size:13.5px}}
 @media(min-width:561px) and (max-width:1099px){.cy-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.cy-step{min-height:230px}}
 .cy-step{all:unset;box-sizing:border-box;border:1px solid var(--line);border-radius:4px;padding:16px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
 .cy-step{transition:transform .25s ease,background-color .25s ease,box-shadow .25s ease,border-color .25s ease;position:relative}
 .cy-step:hover,.cy-step:focus-visible{border-color:rgba(0,111,113,.45);background:rgba(0,111,113,.13);box-shadow:0 10px 26px rgba(0,111,113,.18),inset 0 0 0 1px rgba(255,255,255,.6);transform:translateY(-4px);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);outline:none}
-.cy-step .cy-n{transition:transform .25s ease}.cy-step:hover .cy-n,.cy-step:focus-visible .cy-n{transform:scale(1.12)}
+
 @media(prefers-reduced-motion:reduce){.cy-step,.cy-step .cy-n{transition:none}.cy-step:hover,.cy-step:focus-visible{transform:none}}
 .cy-step b{color:var(--teal);font-size:17px}
 .cy-phcap{margin:20px 0 8px;font:600 11px var(--head);letter-spacing:.08em;text-transform:uppercase;color:#555}
 .cy-bar{display:none;align-items:center;justify-content:center;height:30px;border-radius:99px;font:700 12px var(--head);letter-spacing:.04em;grid-row:1}
 .cy-b0{background:#A9D8D9;color:#00494B}.cy-b1{background:#3A9496;color:#fff}.cy-b2{background:#00494B;color:#fff}
-.cy-ph{display:inline-block;align-self:flex-start;margin-top:auto;font:600 11px var(--head);padding:3px 9px;border-radius:99px}
-.cy-step.ph0 .cy-ph{background:#A9D8D9;color:#00494B}.cy-step.ph1 .cy-ph{background:#3A9496;color:#fff}.cy-step.ph2 .cy-ph{background:#00494B;color:#fff}
+.cy-ph{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:12px;font:600 11.5px var(--head);letter-spacing:.02em;color:#4B5B5B}
+.cy-ph:before{content:"";width:9px;height:9px;background:var(--pc,#999);border-radius:1px}
+.cy-step.ph0{--pc:#A9D8D9}.cy-step.ph1{--pc:#3A9496}.cy-step.ph2{--pc:#00494B}
+.cy-step{position:relative;overflow:hidden;border-radius:2px;border:1px solid #DCE6E6}
+.cy-go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:16px;position:relative;z-index:1;align-self:flex-start;font:600 12.5px var(--head);color:var(--teal);transition:gap .25s ease}
+.cy-step:hover .cy-go,.cy-step:focus-visible .cy-go{gap:11px}
+.cy-gn{position:absolute;right:10px;bottom:-14px;font:700 86px/1 var(--head);color:rgba(0,111,113,.07);pointer-events:none;transition:color .25s ease}
+.cy-step:hover .cy-gn{color:rgba(0,111,113,.12)}
+.cy-step .cy-gd{position:relative;z-index:1;flex:1 1 auto}
 @media(min-width:1100px){.cy-flow{row-gap:10px}.cy-bar{display:flex}.cy-step{grid-row:2}.cy-ph{display:none}}
+@media(max-width:1099px){.cy-step{border-top:3px solid var(--pc,#DCE6E6)}}
 @media(max-width:1099px){.cy-phcap{display:none}}
 
 .cy-n{font:700 13px var(--head);color:#fff;background:var(--teal);border-radius:99px;width:28px;height:28px;display:grid;place-items:center;flex:none}
@@ -170,10 +194,10 @@ h3{font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--teal);font-weight:
 .cy-check{list-style:none;padding-left:0!important}
 .cy-check li{padding-left:28px;position:relative}
 .cy-check li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border:2px solid var(--teal);border-radius:3px;background:#fff}
-.cy-add{border-color:#E5D3BE;background:#FDFAF6;margin-bottom:22px}
+.cy-add{border-left:4px solid var(--bronze);background:#FDFAF6;margin-bottom:22px}
 .cy-src{font-size:13px;color:#555}
-.addpill{display:inline-block;background:#FBF4EC;color:#7a5a38;border:1px solid #E5D3BE;font:700 11px var(--head);padding:2px 8px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
-.cy-note{font-size:14px;color:#444;margin-top:18px}
+.addpill{display:block;background:none;color:var(--bronze);border:0;font:700 11px var(--head);padding:0;margin:0 0 6px;letter-spacing:.1em;text-transform:uppercase}
+.cy-note{font-size:14px;color:#444;margin-top:18px;border-left:4px solid var(--bronze);padding-left:12px}.cy-tag{color:var(--bronze);letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 .cy-tpl{border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 16px;margin-bottom:12px}
 .cy-tpl summary{cursor:pointer;font-weight:700;color:var(--teal)}
 .cy-tpl pre{white-space:pre-wrap;word-break:break-word;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:14px;margin:12px 0;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
@@ -300,9 +324,9 @@ table.slots{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
 </div></main>
 
 <style>
-footer{background:var(--teal);color:#fff;padding:36px 0 44px}
+footer{background:var(--teal);color:#fff;padding:50px 0 50px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
-footer h2{font:700 30px var(--serif);margin:0 0 6px}
+footer h2{font:700 36px/44px var(--serif);margin:0 0 6px}
 footer p{margin:0;font-size:14px;opacity:.9}
 footer a{color:#fff;font-weight:700;margin-right:18px}
 </style>
@@ -507,7 +531,7 @@ function cyAct(a){
    +'<div class="cy-two"><div><h4>How to lead it</h4><ol>'+a.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'
    +'<div><h4>Debrief questions</h4><ul>'+a.debrief.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>Tips</h4><ul>'+a.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'
    +'<div class="cy-why"><h4>Why it works</h4><p>'+a.why+'</p>'+(refs?'<p class="cy-src">Learn more:<br>'+refs+'</p>':'')+'</div>'
-   +(a.tmpl?'<div class="cy-why cy-ext"><h4>Other trusted templates <span class="addpill">From other organizations</span></h4><ul>'+a.tmpl.map(t=>'<li><a href="'+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a><br><span class="cy-src">'+t[2]+'</span></li>').join('')+'</ul></div>':'')
+   +(a.tmpl?'<div class="cy-why cy-ext"><span class="addpill">From other organizations</span><h4>Other trusted templates</h4><ul>'+a.tmpl.map(t=>'<li><a href="'+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a><br><span class="cy-src">'+t[2]+'</span></li>').join('')+'</ul></div>':'')
    +'<div class="cy-dl"><a class="btn" href="worksheets/'+a.file+'" target="_blank" rel="noopener">Open printable worksheet (PDF)</a><span>One page. Print it or fill it in on screen.</span></div>'
    +'</div></details>';
 }
@@ -517,23 +541,28 @@ function cyToolkit(stage){
 }
 function cyTplUnused(t,i){return '<details class="cy-tpl"><summary>'+t.t+'</summary><pre id="cyt'+i+'">'+t.x.replace(/</g,'&lt;')+'</pre><button class="btn ghost cy-copy" data-t="cyt'+i+'">Copy text</button></details>'}
 function cyChips(){
-  const sh={'Deliverable and Presentation Prep':'Deliverable Prep','Professional Reflections':'Reflections'};const labels=['Overview',...CY.map((p,i)=>(i+1)+'. '+(sh[p.n]||p.n)),'Throughout','Analysis toolkit'];
-  $('#cy-chips').innerHTML=labels.map((l,i)=>'<button class="chip" aria-pressed="'+(i===cysel)+'" data-i="'+i+'">'+l+'</button>').join('');
-  $$('#cy-chips .chip').forEach(b=>b.onclick=()=>{cysel=+b.dataset.i;renderCy();window.scrollTo({top:$('#v-cycle').offsetTop-20})});
+  const sh={'Deliverable and Presentation Prep':'Deliverable Prep','Professional Reflections':'Reflections'};
+  const home='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>';
+  const steps=[['Overview',home],...CY.map((p,i)=>[sh[p.n]||p.n,String(i+1)])];
+  const k=cysel<=CY.length?cysel:0;
+  let s='<div class="cy-stw"><div class="cy-st" style="--p:'+(k/(steps.length-1))+'">'+steps.map((x,i)=>'<button class="cy-sp'+(i<k?' past':'')+'" data-i="'+i+'" aria-pressed="'+(i===cysel)+'"><span class="cy-d">'+x[1]+'</span><span class="cy-sl">'+x[0]+'</span></button>').join('')+'</div></div>';
+  s+='<div class="cy-xt"><button data-i="'+(CY.length+1)+'" aria-pressed="'+(cysel===CY.length+1)+'">Throughout the project</button><button data-i="'+(CY.length+2)+'" aria-pressed="'+(cysel===CY.length+2)+'">Analysis toolkit</button></div>';
+  $('#cy-chips').innerHTML=s;
+  $$('#cy-chips [data-i]').forEach(b=>b.onclick=()=>{cysel=+b.dataset.i;renderCy();window.scrollTo({top:$('#v-cycle').offsetTop-20})});
 }
 function renderCy(){
   cyChips();const el=$('#cy-body');let h='';
   if(cysel===0){
     h+='<p class="lead" style="margin:18px 0 6px">Every CoBE project moves through the same stages. Choose a stage to see what happens, who does what, the tools to use and how to know you are ready to move on. The bar above the stages shows the three phases used in the progress report.</p>';
     const PH=[0,1,1,2,2,-1],PN=['Discovery','Research','Solutions'];
-    h+='<p class="cy-phcap">Progress report phases</p><div class="cy-flow"><div class="cy-bar cy-b0" style="grid-column:1/2">Discovery</div><div class="cy-bar cy-b1" style="grid-column:2/4">Research</div><div class="cy-bar cy-b2" style="grid-column:4/6">Solutions</div>'+CY.map((p,i)=>'<button class="cy-step'+(PH[i]>=0?' ph'+PH[i]:'')+'" data-i="'+(i+1)+'"><span class="cy-n">'+(i+1)+'</span><b>'+p.n+'</b><span>'+p.goal.split('. ')[0].replace(/\.$/,'')+'.</span>'+(PH[i]>=0?'<span class="cy-ph">Phase: '+PN[PH[i]]+'</span>':'')+'</button>').join('')+'</div>';
-    h+='<p class="cy-note"><span class="addpill">Suggested addition</span> marks material that comes from outside research. Everything else comes from CoBE\u2019s own training materials.</p>';
+    h+='<p class="cy-phcap">Progress report phases</p><div class="cy-flow"><div class="cy-bar cy-b0" style="grid-column:1/2">Discovery</div><div class="cy-bar cy-b1" style="grid-column:2/4">Research</div><div class="cy-bar cy-b2" style="grid-column:4/6">Solutions</div>'+CY.map((p,i)=>'<button class="cy-step'+(PH[i]>=0?' ph'+PH[i]:'')+'" data-i="'+(i+1)+'"><b>'+p.n+'</b><span class="cy-gd">'+p.goal.split('. ')[0].replace(/\.$/,'')+'.</span>'+(PH[i]>=0?'<span class="cy-ph">'+PN[PH[i]]+' phase</span>':'')+'<span class="cy-go">View stage <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="cy-gn" aria-hidden="true">'+(i+1)+'</span></button>').join('')+'</div>';
+    h+='<p class="cy-note"><b class="cy-tag">Suggested addition</b> marks material that comes from outside research. Everything else comes from CoBE\u2019s own training materials.</p>';
   }else if(cysel>=1&&cysel<=CY.length){
     const p=CY[cysel-1];
     h+='<div class="cy-head"><span class="cy-n big">'+cysel+'</span><div><h2 class="sec" style="margin:0">'+p.n+'</h2><p class="lead" style="margin:6px 0 0">'+p.goal+'</p></div></div>';
     h+='<div class="cy-grid">'+cybox('What happens',  '<ol>'+p.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>')+cybox('Who does what','<dl>'+p.who.map(w=>'<dt>'+w[0]+'</dt><dd>'+w[1]+'</dd>').join('')+'</dl>')+cybox('Tools and tips',cyli(p.tools))+cybox('Watch out for',cyli(p.watch))+'</div>';
     h+='<div class="card cy-box cy-exit"><h3>Ready to move on when</h3><ul class="cy-check">'+p.exit.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
-    h+=p.add.map(a=>'<div class="card cy-box cy-add"><h3>'+a[0]+' <span class="addpill">Suggested addition</span></h3><p>'+a[1]+'</p><p class="cy-src">Source: '+a[2]+'</p></div>').join('');
+    h+=p.add.map(a=>'<div class="card cy-box cy-add"><span class="addpill">Suggested addition</span><h3>'+a[0]+'</h3><p>'+a[1]+'</p><p class="cy-src">Source: '+a[2]+'</p></div>').join('');
     h+=cyToolkit(cysel);
     h+='<div class="cy-nav">'+(cysel>1?'<button class="btn ghost" data-go="'+(cysel-1)+'">Previous: '+CY[cysel-2].n+'</button>':'<span></span>')+(cysel<CY.length?'<button class="btn" data-go="'+(cysel+1)+'">Next: '+CY[cysel].n+'</button>':'<button class="btn" data-go="'+(CY.length+1)+'">Throughout the project</button>')+'</div>';
   }else if(cysel===CY.length+1){
