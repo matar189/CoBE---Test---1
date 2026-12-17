@@ -72,6 +72,11 @@ h3{font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--teal);font-weight:
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .chip{border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:600 13px var(--head);padding:7px 14px;border-radius:99px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--teal);color:#fff}
+#cy-chips{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:6px}
+#cy-chips .chip{white-space:nowrap;padding:7px 10px;font-size:12px;flex:0 0 auto}
+@media(min-width:561px) and (max-width:1199px){#cy-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#cy-chips .chip{text-align:center;padding:9px 10px;font-size:13px}}
+@media(max-width:560px){#cy-chips{justify-content:flex-start;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#cy-chips .chip{font-size:13px;padding:7px 12px}}
+
 .tagpill{display:inline-block;background:var(--tint);color:var(--deep);border:1px solid var(--line);font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
 .tools{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:0 0 22px}
 .tools label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.05em;text-transform:uppercase}
@@ -504,7 +509,7 @@ function cyToolkit(stage){
 }
 function cyTplUnused(t,i){return '<details class="cy-tpl"><summary>'+t.t+'</summary><pre id="cyt'+i+'">'+t.x.replace(/</g,'&lt;')+'</pre><button class="btn ghost cy-copy" data-t="cyt'+i+'">Copy text</button></details>'}
 function cyChips(){
-  const labels=['Overview',...CY.map((p,i)=>(i+1)+'. '+p.n),'Throughout the project','Analysis toolkit'];
+  const sh={'Deliverable and Presentation Prep':'Deliverable Prep','Professional Reflections':'Reflections'};const labels=['Overview',...CY.map((p,i)=>(i+1)+'. '+(sh[p.n]||p.n)),'Throughout','Analysis toolkit'];
   $('#cy-chips').innerHTML=labels.map((l,i)=>'<button class="chip" aria-pressed="'+(i===cysel)+'" data-i="'+i+'">'+l+'</button>').join('');
   $$('#cy-chips .chip').forEach(b=>b.onclick=()=>{cysel=+b.dataset.i;renderCy();window.scrollTo({top:$('#v-cycle').offsetTop-20})});
 }
