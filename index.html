@@ -185,6 +185,20 @@ h3{font-size:24px;line-height:1.45;margin:0 0 8px;color:var(--teal);font-weight:
 .rs-soon p{margin:0 auto;max-width:56ch;color:#4a5b5c}
 .rs-sel,.rs-q{font:500 14px var(--head);padding:8px 12px;border:1.5px solid #CFE0E0;border-radius:2px;background:#fff;color:var(--ink)}
 .rs-sel{min-width:220px}.rs-q{min-width:200px}
+.rs-card .rs-act a.rs-lock{display:inline-flex;align-items:center;gap:7px}
+.rs-lock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.pw{position:fixed;inset:0;background:rgba(0,40,42,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.pw.on{display:flex;animation:vin .25s ease-out}
+.pw form{background:#fff;border-top:5px solid #00494B;border-radius:2px;padding:28px 28px 22px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,40,42,.3)}
+.pw h3{margin:0 0 6px;font-size:21px;color:#00494B}
+.pw p{margin:0 0 16px;font-size:15px}
+.pw input{width:100%;box-sizing:border-box;font:500 18px var(--head);letter-spacing:.2em;padding:10px 12px;border:1.5px solid #CFE0E0;border-radius:2px}
+.pw input:focus{outline:2px solid #00494B;outline-offset:1px}
+.pw .pw-err{color:#9b2c2c;font-size:14px;min-height:20px;margin:8px 0 4px}
+.pw .pw-row{display:flex;gap:18px;align-items:center;margin-top:10px}
+.pw .pw-go{background:#00494B;color:#fff;border:0;border-radius:2px;font:700 14px var(--head);padding:10px 20px;cursor:pointer}
+.pw .pw-go:disabled{opacity:.6;cursor:wait}
+.pw .pw-x{all:unset;cursor:pointer;font:600 14px var(--head);color:#5E6B6B}
 @keyframes vin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes hin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -497,6 +511,7 @@ footer h2{font:700 36px/44px var(--serif);margin:0 0 6px}
 footer p{margin:0;font-size:14px;opacity:.9}
 footer a{color:#fff;font-weight:700;margin-right:18px}
 </style>
+<div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pw-t"><form id="pw-f"><h3 id="pw-t">Enter the passcode</h3><p>This file is for the CoBE team. Ask a team lead if you need the passcode.</p><input id="pw-i" type="password" autocomplete="off" inputmode="text" aria-label="Passcode"><div class="pw-err" id="pw-e" role="alert"></div><div class="pw-row"><button class="pw-go" id="pw-b" type="submit">Unlock</button><button class="pw-x" id="pw-c" type="button">Cancel</button></div></form></div>
 <footer><div class="wrap"><div><h2>The CoBE Institute</h2><p>Wall College of Business, Coastal Carolina University. Internal resource hub for CoBE associates.</p></div><div><a href="#home">Home</a><a href="#resources">Resources</a><a href="#scheduling">Scheduling</a></div></div></footer>
 
 <script>
@@ -558,7 +573,7 @@ $$('[data-range]').forEach(b=>b.onclick=()=>{range=b.dataset.range;$$('[data-ran
 
 
 /* resources sections */
-const TEAM=[{"c":"Recruiting","t":"Recruitment and Engagement SOPs","s":"Step by step routines for OK Day, sign ups and keeping new associates engaged.","f":"resources/team/recruitment-and-engagement-sops.pdf","pg":3},{"c":"Recruiting","t":"Tabling Best Practices","s":"How to run a recruiting table, from setup to follow up.","f":"resources/team/tabling-best-practices.pdf","pg":11},{"c":"Recruiting","t":"Professor Outreach Email Template","s":"A ready to edit email for asking professors to share CoBE with their classes.","f":"resources/team/professor-outreach-email-template.pdf","pg":1,"w":"resources/team/professor-outreach-email-template.docx"},{"c":"Recruiting","t":"Student Interest Email Draft","s":"A follow up email for students who showed interest at recruiting events.","f":"resources/team/student-interest-email-draft.pdf","pg":2,"w":"resources/team/student-interest-email-draft.docx"},{"c":"Interviews","t":"Interview Procedures and Expectations","s":"Logistics and expectations for associates who sit on interview panels.","f":"resources/team/interview-procedures-and-expectations.pdf","pg":3},{"c":"Interviews","t":"Interview Questions","s":"The standard question bank, grouped by values, growth and goals.","f":"resources/team/interview-questions.pdf","pg":1},{"c":"Interviews","t":"Interview Evaluation, Individual","s":"A score sheet with green flags and red flags for one interviewer.","f":"resources/team/interview-evaluation-individual.pdf","pg":2},{"c":"Interviews","t":"Interview Evaluation, Consensus","s":"The group form for combining strengths, concerns and open questions.","f":"resources/team/interview-evaluation-consensus.pdf","pg":1},{"c":"Marketing and brand","t":"Brand Guide","s":"Fonts, caption length and posting rules for CoBE social media.","f":"resources/team/brand-guide.pdf","pg":1},{"c":"Marketing and brand","t":"Marketing CoBE Effectively","s":"How CoBE brand voice shows up across platforms and values.","f":"resources/team/marketing-cobe-effectively.pdf","pg":8},{"c":"Marketing and brand","t":"Brand Voice Check","s":"A one page test for whether a draft sounds like CoBE.","f":"resources/team/brand-voice-check.pdf","pg":1},{"c":"Marketing and brand","t":"Marketing Post Prompt","s":"A fill in prompt for drafting a post with AI in the CoBE voice.","f":"resources/team/marketing-post-prompt.pdf","pg":1,"w":"resources/team/marketing-post-prompt.docx"},{"c":"Marketing and brand","t":"Master AI Marketing Prompt","s":"The full marketing and brand voice guidelines to give an AI assistant.","f":"resources/team/master-ai-marketing-prompt.pdf","pg":17,"w":"resources/team/master-ai-marketing-prompt.docx"},{"c":"Marketing and brand","t":"Canva Tips and Tricks","s":"Quick design moves for framing photos, removing backgrounds and rounding corners.","f":"resources/team/canva-tips-and-tricks.pdf","pg":2},{"c":"Sponsors","t":"Sponsor Outreach Guide","s":"Tips and checklists for cold calling and emailing possible sponsors.","f":"resources/team/sponsor-outreach-guide.pdf","pg":4},{"c":"Sponsors","t":"CoBE Classic Flyer and Sponsorship Tiers","s":"The tournament flyer with sponsorship levels and benefits.","f":"resources/team/cobe-classic-flyer-and-sponsorship-tiers.pdf","pg":2},{"c":"Handbook and admin","t":"Associate Handbook (2023)","s":"General work policies and guidelines for excellence.","f":"resources/team/associate-handbook-2023.pdf","pg":10},{"c":"Handbook and admin","t":"Paid or Unpaid Hours","s":"What counts as paid time and what does not when logging hours.","f":"resources/team/paid-or-unpaid-hours.pdf","pg":1},{"c":"Handbook and admin","t":"Self Service Time Entry Guide","s":"How student employees enter weekly time cards in Self Service.","f":"resources/team/self-service-time-entry-guide.pdf","pg":8},{"c":"Handbook and admin","t":"Incident Report","s":"The form for reporting an incident.","f":"resources/team/incident-report.pdf","pg":1,"w":"resources/team/incident-report.docx"},{"c":"Handbook and admin","t":"Visitor Parking Procedures","s":"How to arrange visitor parking before and after the gates close.","f":"resources/team/visitor-parking-procedures.pdf","pg":1},{"c":"Handbook and admin","t":"Visitor Parking Map","s":"A map to the visitor lot with gate instructions.","f":"resources/team/visitor-parking-map.pdf","pg":1}];
+const TEAM=[{"c":"Recruiting","t":"Recruitment and Engagement SOPs","s":"Step by step routines for OK Day, sign ups and keeping new associates engaged.","f":"resources/team/recruitment-and-engagement-sops.pdf","pg":3},{"c":"Recruiting","t":"Tabling Best Practices","s":"How to run a recruiting table, from setup to follow up.","f":"resources/team/tabling-best-practices.pdf","pg":11},{"c":"Recruiting","t":"Professor Outreach Email Template","s":"A ready to edit email for asking professors to share CoBE with their classes.","f":"resources/team/professor-outreach-email-template.pdf","pg":1,"w":"resources/team/professor-outreach-email-template.docx"},{"c":"Recruiting","t":"Student Interest Email Draft","s":"A follow up email for students who showed interest at recruiting events.","f":"resources/team/student-interest-email-draft.pdf","pg":2,"w":"resources/team/student-interest-email-draft.docx"},{"c":"Interviews","t":"Interview Procedures and Expectations","s":"Logistics and expectations for associates who sit on interview panels.","f":"resources/team/interview-procedures-and-expectations.pdf","pg":3},{"c":"Interviews","t":"Interview Questions","s":"The standard question bank, grouped by values, growth and goals.","f":"resources/team/interview-questions.pdf","pg":1},{"c":"Interviews","t":"Interview Evaluation, Individual","s":"A score sheet with green flags and red flags for one interviewer.","f":"resources/team/interview-evaluation-individual.pdf","pg":2},{"c":"Interviews","t":"Interview Evaluation, Consensus","s":"The group form for combining strengths, concerns and open questions.","f":"resources/team/interview-evaluation-consensus.pdf","pg":1},{"c":"Marketing and brand","t":"Brand Guide","s":"Fonts, caption length and posting rules for CoBE social media.","f":"resources/team/brand-guide.pdf.txt","e":1,"pg":1},{"c":"Marketing and brand","t":"Marketing CoBE Effectively","s":"How CoBE brand voice shows up across platforms and values.","f":"resources/team/marketing-cobe-effectively.pdf","pg":8},{"c":"Marketing and brand","t":"Brand Voice Check","s":"A one page test for whether a draft sounds like CoBE.","f":"resources/team/brand-voice-check.pdf","pg":1},{"c":"Marketing and brand","t":"Marketing Post Prompt","s":"A fill in prompt for drafting a post with AI in the CoBE voice.","f":"resources/team/marketing-post-prompt.pdf","pg":1,"w":"resources/team/marketing-post-prompt.docx"},{"c":"Marketing and brand","t":"Master AI Marketing Prompt","s":"The full marketing and brand voice guidelines to give an AI assistant.","f":"resources/team/master-ai-marketing-prompt.pdf","pg":17,"w":"resources/team/master-ai-marketing-prompt.docx"},{"c":"Marketing and brand","t":"Canva Tips and Tricks","s":"Quick design moves for framing photos, removing backgrounds and rounding corners.","f":"resources/team/canva-tips-and-tricks.pdf","pg":2},{"c":"Sponsors","t":"Sponsor Outreach Guide","s":"Tips and checklists for cold calling and emailing possible sponsors.","f":"resources/team/sponsor-outreach-guide.pdf","pg":4},{"c":"Sponsors","t":"CoBE Classic Flyer and Sponsorship Tiers","s":"The tournament flyer with sponsorship levels and benefits.","f":"resources/team/cobe-classic-flyer-and-sponsorship-tiers.pdf","pg":2},{"c":"Handbook and admin","t":"Associate Handbook (2023)","s":"General work policies and guidelines for excellence.","f":"resources/team/associate-handbook-2023.pdf","pg":10},{"c":"Handbook and admin","t":"Paid or Unpaid Hours","s":"What counts as paid time and what does not when logging hours.","f":"resources/team/paid-or-unpaid-hours.pdf","pg":1},{"c":"Handbook and admin","t":"Self Service Time Entry Guide","s":"How student employees enter weekly time cards in Self Service.","f":"resources/team/self-service-time-entry-guide.pdf","pg":8},{"c":"Handbook and admin","t":"Incident Report","s":"The form for reporting an incident.","f":"resources/team/incident-report.pdf","pg":1,"w":"resources/team/incident-report.docx"},{"c":"Handbook and admin","t":"Visitor Parking Procedures","s":"How to arrange visitor parking before and after the gates close.","f":"resources/team/visitor-parking-procedures.pdf","pg":1},{"c":"Handbook and admin","t":"Visitor Parking Map","s":"A map to the visitor lot with gate instructions.","f":"resources/team/visitor-parking-map.pdf","pg":1}];
 const INDS=["Accounting & Audit", "Automotive", "Banking & Finance", "Consulting & Professional Services", "Education", "Energy & Utilities", "Food & Beverage", "Government & Public Sector", "Healthcare & Life Sciences", "Hospitality, Travel & Tourism", "Legal", "Manufacturing, Logistics & Industrial", "Marketing, Advertising & Media", "Nonprofit & Community", "Real Estate & Construction", "Retail & Consumer Goods", "Sports, Entertainment & Recreation", "Technology & Software"];
 const INDUSTRY=[];
 const SEC3=[{k:'cycle',n:'01',t:'Project Cycle',d:'Stage by stage guidance, tools and templates for every project.',c:'#006F71',x:'6 stages'},{k:'industry',n:'02',t:'Industry Resources',d:'White papers and research, sorted by industry.',c:'#9E7750',x:'Coming soon'},{k:'team',n:'03',t:'CoBE Team Resources',d:'Handbook, interviews, brand and outreach guides.',c:'#00494B',x:TEAM.length+' files'}];
@@ -572,7 +587,7 @@ $('#rs-land').innerHTML=SEC3.map(s=>`<a class="rs-sq" href="#${s.k}" style="--sc
     const q=$('#tm-q').value.toLowerCase().trim();
     const l=TEAM.filter(r=>(cat==='All'||r.c===cat)&&(r.t+' '+r.s+' '+r.c).toLowerCase().includes(q));
     $('#tm-count').textContent=l.length+' resource'+(l.length===1?'':'s');
-    $('#tm-grid').innerHTML=l.length?l.map(r=>`<div class="rs-card" style="--sc:#00494B"><span class="rs-cat">${r.c}</span><h3>${r.t}</h3><p>${r.s}</p><div class="rs-act"><a href="${r.f}" target="_blank" rel="noopener">Open PDF</a>${r.w?`<a href="${r.w}" download>Word version</a>`:''}<small>${r.pg} page${r.pg>1?'s':''}</small></div></div>`).join(''):'<div class="empty">Nothing matches that search.</div>';
+    $('#tm-grid').innerHTML=l.length?l.map(r=>`<div class="rs-card" style="--sc:#00494B"><span class="rs-cat">${r.c}</span><h3>${r.t}</h3><p>${r.s}</p><div class="rs-act">${r.e?`<a href="#" class="rs-lock" data-f="${r.f}" data-t="${r.t}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Unlock PDF</a>`:`<a href="${r.f}" target="_blank" rel="noopener">Open PDF</a>`}${r.w?`<a href="${r.w}" download>Word version</a>`:''}<small>${r.pg} page${r.pg>1?'s':''}</small></div></div>`).join(''):'<div class="empty">Nothing matches that search.</div>';
   }
   $('#tm-q').oninput=draw;draw();
 })();
@@ -581,7 +596,7 @@ $('#rs-land').innerHTML=SEC3.map(s=>`<a class="rs-sq" href="#${s.k}" style="--sc
   function draw(){
     const q=$('#in-q').value.toLowerCase().trim(),ind=sel.value;
     const l=INDUSTRY.filter(r=>(!ind||r.i===ind)&&(r.t+' '+r.s).toLowerCase().includes(q));
-    $('#in-body').innerHTML=l.length?'<div class="grid">'+l.map(r=>`<div class="rs-card" style="--sc:#9E7750"><span class="rs-cat">${r.i}</span><h3>${r.t}</h3><p>${r.s}</p><div class="rs-act"><a href="${r.f}" target="_blank" rel="noopener">Open PDF</a><small>${r.pg} pages</small></div></div>`).join('')+'</div>':
+    $('#in-body').innerHTML=l.length?'<div class="grid">'+l.map(r=>`<div class="rs-card" style="--sc:#9E7750"><span class="rs-cat">${r.i}</span><h3>${r.t}</h3><p>${r.s}</p><div class="rs-act">${r.e?`<a href="#" class="rs-lock" data-f="${r.f}" data-t="${r.t}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Unlock PDF</a>`:`<a href="${r.f}" target="_blank" rel="noopener">Open PDF</a>`}<small>${r.pg} pages</small></div></div>`).join('')+'</div>':
       '<div class="rs-soon" style="--sc:#9E7750"><b>Coming soon</b><p>White papers from past projects will be added here and sorted by industry. Check back after the next project cycle wraps up.</p></div>';
   }
   sel.onchange=draw;$('#in-q').oninput=draw;draw();
@@ -600,6 +615,40 @@ $('#rs-land').innerHTML=SEC3.map(s=>`<a class="rs-sq" href="#${s.k}" style="--sc
   const arm=r=>{if(r.nodeType!==1)return;(r.matches&&r.matches(SEL)?[r]:[]).concat([...r.querySelectorAll(SEL)]).forEach(n=>{if(!n.classList.contains('rv')){n.classList.add('rv');io.observe(n)}})};
   arm(document.querySelector('main'));
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(arm))).observe(document.querySelector('main'),{childList:true,subtree:true});
+})();
+
+
+/* passcode locked files: AES-GCM, key from PBKDF2; the file is unreadable without the passcode */
+(function(){
+  const PBK=250000;let pend=null,mem=null;
+  try{mem=sessionStorage.getItem('cobe-pc')}catch(e){}
+  const m=$('#pw'),inp=$('#pw-i'),err=$('#pw-e'),btn=$('#pw-b');
+  const b64=s=>Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
+  async function open(url,title,code){
+    const r=await fetch(url);if(!r.ok)throw new Error('missing');
+    const d=b64(await r.text());
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.slice(0,16),iterations:PBK,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},key,d.slice(28));
+    const u=URL.createObjectURL(new Blob([pt],{type:'application/pdf'}));
+    const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),60000);
+  }
+  const close=()=>{m.classList.remove('on');inp.value='';err.textContent='';btn.disabled=false;pend=null};
+  async function go(code){
+    btn.disabled=true;err.textContent='';
+    try{await open(pend.f,pend.t,code);try{sessionStorage.setItem('cobe-pc',code)}catch(e){}mem=code;close()}
+    catch(e){btn.disabled=false;err.textContent=e.message==='missing'?'That file could not be found.':'That passcode did not work.';inp.select()}
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('.rs-lock');if(!a)return;e.preventDefault();
+    pend={f:a.dataset.f,t:a.dataset.t};
+    const show=()=>{m.classList.add('on');setTimeout(()=>inp.focus(),30)};
+    if(mem){open(pend.f,pend.t,mem).then(()=>{pend=null}).catch(()=>{mem=null;show()});return}
+    show();
+  });
+  $('#pw-f').addEventListener('submit',e=>{e.preventDefault();if(inp.value)go(inp.value)});
+  $('#pw-c').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()});
 })();
 
 /* projects */
