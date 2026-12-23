@@ -495,9 +495,11 @@ main section.view.on{animation:vin .55s ease-out backwards}
 .nw-stage .ms-o{fill:none;pointer-events:none;stroke-linejoin:round}
 .nw-stage .ms-o.hv{stroke:var(--deep);stroke-width:2}
 .nw-stage .ms-o.sel{stroke:var(--bronze);stroke-width:3.2}
-.nw-stage .cn{fill:none;stroke:var(--teal);stroke-width:1;stroke-dasharray:none;stroke-linecap:butt;opacity:.25;vector-effect:non-scaling-stroke;pointer-events:none;transition:opacity .3s}.nw-stage .cn.dim{opacity:.07}
+.nw-stage .cn{fill:none;stroke:var(--teal);stroke-width:1;stroke-dasharray:none;stroke-linecap:butt;opacity:.18;vector-effect:non-scaling-stroke;pointer-events:none;transition:opacity .3s}.nw-stage .cn.dim{opacity:.05}
 .nw-stage .ln{fill:none;stroke:var(--teal);stroke-linecap:round;opacity:.38;pointer-events:none}
 .nw-stage .ln.dim{opacity:.12}
+.nw-stage .ln{transition:opacity .2s,stroke-width .2s}.nw-stage .bc{transition:stroke .2s,stroke-width .2s}
+.nw-stage .cn.hv{opacity:.55}.nw-stage .ln.hv{opacity:.85;stroke-width:2.2px}.nw-stage .nd.hv .bc{stroke:var(--deep);stroke-width:3}
 .nw-stage.draw .ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:nwdraw 1.1s ease-out forwards}
 @keyframes nwdraw{to{stroke-dashoffset:0}}
 .nw-stage .halo{pointer-events:none}
@@ -981,10 +983,10 @@ function mkNetwork(){
       const d0=Math.hypot(it.x-it.hx,it.y-it.hy),sel=S.s===it.s,sc=it.s==='SC';
       if(it.first&&!sc)dots+=`<circle class="sdot" cx="${it.hx.toFixed(1)}" cy="${it.hy.toFixed(1)}" r="${(2.6+Math.min(2.4,Math.sqrt(it.n)*.5)).toFixed(1)}"/>`;
       if(d0>it.r+3){const a=Math.atan2(it.hy-it.y,it.hx-it.x),ex=it.x+Math.cos(a)*(it.r+3),ey=it.y+Math.sin(a)*(it.r+3);
-        lines+=`<path class="ln${S.s&&S.s!==it.s?' dim':''}" style="--len:${Math.ceil(d0*1.3)}" d="${curve(it.hx,it.hy,ex,ey,.14)}" stroke-width="1.5"/>`}
+        lines+=`<path class="ln${S.s&&S.s!==it.s?' dim':''}" data-ln="${it.s}" style="--len:${Math.ceil(d0*1.3)}" d="${curve(it.hx,it.hy,ex,ey,.14)}" stroke-width="1.5"/>`}
       const inner=it.c?badge(it.c,0,0,it.r).replace(`cp-${slug(it.c.n)}`,`cp-${it.s}-${slug(it.c.n)}`).replace(`url(#cp-${slug(it.c.n)})`,`url(#cp-${it.s}-${slug(it.c.n)})`):`<circle class="cdot" r="${it.r}"/><text class="cdt">${it.s}</text>`;
       nodes+=`<g class="nd${sel?' sel':''}" data-st="${it.s}" ${it.first?`tabindex="0" role="button" aria-label="${stName(it.s)}, ${it.n} ${it.n===1?'person':'people'}"`:''} transform="translate(${it.x.toFixed(1)},${it.y.toFixed(1)})">${inner}</g>`});
-    items.filter(it=>it.first&&it.s!=='SC').forEach(it=>{conns+=`<path class="cn${S.s&&S.s!==it.s?' dim':''}" d="${curve(HUB[0],HUB[1],it.hx,it.hy,.16)}"/>`});
+    items.filter(it=>it.first&&it.s!=='SC').forEach(it=>{conns+=`<path class="cn${S.s&&S.s!==it.s?' dim':''}" data-ln="${it.s}" d="${curve(HUB[0],HUB[1],it.hx,it.hy,.16)}"/>`});
     const scs=items.filter(it=>it.s==='SC');
     if(scs.length){const low=Math.max(...scs.map(i=>i.y))+R+17,mid=scs.reduce((a,i)=>a+i.x,0)/scs.length;
       nodes+=`<text class="cl" x="${mid.toFixed(1)}" y="${low.toFixed(1)}">South Carolina \u00b7 ${by.SC.length}</text>`}
@@ -1024,6 +1026,7 @@ function mkNetwork(){
   }
   const stage=$('nw-stage');
   const hov=st=>{const svg=stage.querySelector('svg');if(!svg)return;let h=svg.querySelector('#ms-hv');
+    svg.querySelectorAll('[data-ln],.nd').forEach(e=>e.classList.toggle('hv',!!st&&(e.getAttribute('data-ln')||e.getAttribute('data-st'))===st));
     if(!st||st===S.s||!STP[st]){if(h)h.remove();return}
     if(!h){h=document.createElementNS('http://www.w3.org/2000/svg','path');h.id='ms-hv';h.setAttribute('class','ms-o hv')}
     h.setAttribute('d',STP[st]);const all=svg.querySelectorAll('.ms,.ms-o:not(#ms-hv)');all[all.length-1].after(h)};
