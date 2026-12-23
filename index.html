@@ -126,7 +126,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </style>
 <section class="hero"><div class="wrap">
 <h1 id="title">Welcome to CoBE</h1>
-<p class="crumbs" id="crumbs"></p>
+<p class="crumbs" id="crumbs"></p><p class="hm-sub">The CoBE Institute at Coastal Carolina University</p><img class="hm-team" src="img/team.jpg" width="2400" height="1459" alt="The CoBE Institute team, Fall 2026">
 </div></section>
 
 <style>
@@ -190,26 +190,81 @@ h3{font-size:24px;line-height:1.45;margin:0 0 8px;color:var(--teal);font-weight:
 .ev .meta{margin-top:2px}
 .when{display:flex;gap:8px;margin-bottom:6px}
 </style>
+<style>
+.hero.home{padding:0;position:relative;background:#00393b}
+.hero.home .wrap{max-width:none;padding:0}
+.hero.home .crumbs{display:none}
+.hm-sub,.hm-team{display:none}
+.hero.home .hm-team{display:block;width:100%;height:auto;max-width:1280px;margin:0 auto;aspect-ratio:16/9;max-height:720px;object-fit:cover;object-position:50% 30%}
+.hero.home h1{position:absolute;z-index:1;left:max(20px,calc(50% - 540px));top:22px;margin:0;color:#fff;font-size:clamp(34px,4.6vw,56px);text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.hero.home .hm-sub{display:block;position:absolute;z-index:1;left:max(20px,calc(50% - 540px));top:calc(22px + clamp(34px,4.6vw,56px)*1.15);margin:0;color:#fff;font:600 clamp(14px,1.5vw,18px) var(--head);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero.home:before{content:"";position:absolute;inset:0 0 auto;height:42%;background:linear-gradient(rgba(0,40,42,.78),rgba(0,40,42,0));z-index:1;pointer-events:none}
+@media(min-width:1281px){.hero.home .hm-team{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+@media(max-width:760px){
+.hero.home:before{display:none}
+.hero.home .wrap{display:flex;flex-direction:column}
+.hero.home .hm-team{order:-1;aspect-ratio:1600/973;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.hero.home h1,.hero.home .hm-sub{position:static;padding:0 20px}
+.hero.home h1{margin-top:-14px;position:relative;left:auto;top:auto;font-size:32px}
+.hero.home .hm-sub{padding-bottom:22px;margin-top:6px}
+}
+.hm-intro{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:start}
+.hm-cards{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.hm-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.hm-card:hover,.hm-card:focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,111,113,.18)}
+.hm-card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.hm-body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
+.hm-body h3{margin:0;font-size:20px;color:var(--teal)}
+.hm-body p{margin:0;font-size:15px}
+.hm-go{margin-top:auto;font:700 14px var(--head);color:var(--teal)}
+.hm-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;grid-auto-flow:dense;gap:10px}
+.hm-gal figure{margin:0;position:relative;overflow:hidden;border-radius:4px}
+.hm-gal .wide{grid-column:span 2}.hm-gal .tall{grid-row:span 2}
+.hm-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s,opacity .9s}
+.hm-gal img.in{opacity:0}
+.hm-gal figure:hover img{transform:scale(1.04)}
+.hm-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;color:#fff;font:600 13px var(--head);background:linear-gradient(transparent,rgba(0,45,46,.75))}
+.hm-up{background:var(--tint);border-top:4px solid var(--bronze);border-radius:4px;padding:20px 22px 8px}
+.hm-up .sec{margin-top:0}
+.hm-up .ev li:last-child{border-bottom:0}
+.hm-cards+.hm-life{margin-top:28px}
+.hm-life{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#hm-pause{all:unset;cursor:pointer;font:600 13px var(--head);color:#5E6B6B;padding:6px 0;white-space:nowrap}
+#hm-pause:hover{color:var(--teal);text-decoration:underline}
+#hm-pause:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.hm-gal img+img{position:absolute;inset:0}
+.hm-gal figcaption{z-index:1}
+.hm-up .sample{margin-bottom:10px}
+@keyframes ssz{from{transform:scale(1)}to{transform:scale(1.035)}}
+@media(max-width:860px){.hm-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-intro{grid-template-columns:minmax(0,1fr);gap:20px}.hm-gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
+@media(max-width:560px){.hm-cards{grid-template-columns:1fr;gap:12px}
+.hm-card{display:grid;grid-template-columns:104px minmax(0,1fr)}
+.hm-card img{height:100%;min-height:0;aspect-ratio:auto;position:absolute;inset:0;width:104px}
+.hm-card{position:relative}
+.hm-body{grid-column:2;gap:4px;padding:12px 14px}
+.hm-body h3{font-size:17px}
+.hm-body p{font-size:14px;line-height:1.4}
+.hm-go{font-size:13px;margin-top:4px}
+.hm-card[href="#industry"] img{object-position:28% 70%!important}}
+@media(prefers-reduced-motion:reduce){.hm-card,.hm-gal img{transition:none}}
+</style>
 <section class="view" id="v-home">
-<span class="sample">Sample content</span>
-<div class="about">
+<div class="hm-intro">
 <div>
-<h2 class="sec">Welcome to the CoBE Resource Hub</h2>
-<p class="lead">The CoBE Institute gives Coastal Carolina students hands-on consulting experience with real clients. This hub is where associates, project leads and executives find what they need to do that work well.</p>
-<p>Everything here is meant to last. Guides and templates live on this site. Project files, client material and anything private stay in SharePoint, so access to them follows your Coastal account.</p>
-<h2 class="sec">Start here</h2>
-<div class="grid">
-<div class="card"><h3>Starting a project</h3><p>Templates and white papers for each phase of the project cycle.</p><a class="link" href="#resources">Open Resources</a></div>
-<div class="card"><h3>Learn from past teams</h3><p>Search every past CoBE project by type of work or industry to find work like yours.</p><a class="link" href="#projects">Open the Project Archive</a></div>
-<div class="card"><h3>Book the lounge</h3><p>Reserve the CoBE lounge or schedule time with an executive.</p><a class="link" href="#scheduling">Open Scheduling</a></div>
+<h2 class="sec">Where the classroom meets the client</h2>
+<p class="lead">This is our central hub, where all of our resources are made available to help at every stage of our efforts.</p>
+<p>Every project is your chance to think critically, solve a real problem and hand a client high-quality work they can use.</p>
 </div>
-</div>
-<aside>
-<h2 class="sec">Coming up</h2>
+<aside class="hm-up">
+<h2 class="sec">Coming up</h2><span class="sample">Sample events</span>
 <div class="when" role="group" aria-label="Range"><button class="chip" data-range="week" aria-pressed="true">This week</button><button class="chip" data-range="month" aria-pressed="false">This month</button></div>
 <ul class="ev" id="events"></ul>
 </aside>
 </div>
+<h2 class="sec">Everything you need for your project</h2>
+<div class="hm-cards"><a class="hm-card" href="#cycle"><img src="img/p057.jpg" alt="Associates working through a project together" loading="lazy" style="object-position:50% 35%"><span class="hm-body"><h3>Project Cycle</h3><p>Follow a project stage by stage, with the tools and templates for each step.</p><span class="hm-go">See the stages <span aria-hidden="true">&rarr;</span></span></span></a><a class="hm-card" href="#industry"><img src="img/p147.jpg" alt="Associates outside Pepsi Bottling Ventures on a site visit" loading="lazy" style="object-position:50% 70%"><span class="hm-body"><h3>Industry Resources</h3><p>White papers and research sorted by industry. More are coming soon.</p><span class="hm-go">Browse industries <span aria-hidden="true">&rarr;</span></span></span></a><a class="hm-card" href="#team"><img src="img/p110.jpg" alt="An associate talking with a student at a recruiting table" loading="lazy" style="object-position:50% 48%"><span class="hm-body"><h3>CoBE Team Resources</h3><p>Guides, forms and handbooks for recruiting and running the team.</p><span class="hm-go">Open guides <span aria-hidden="true">&rarr;</span></span></span></a><a class="hm-card" href="#projects"><img src="img/p096.jpg" alt="A project team presenting their final work" loading="lazy" style="object-position:50% 80%"><span class="hm-body"><h3>Project Archive</h3><p>See what past teams did and find work that looks like yours.</p><span class="hm-go">Search past projects <span aria-hidden="true">&rarr;</span></span></span></a><a class="hm-card" href="#network"><img src="img/p077.jpg" alt="An associate in conversation at a mentor event" loading="lazy" style="object-position:50% 30%"><span class="hm-body"><h3>Network</h3><p>Find the people and companies connected to CoBE.</p><span class="hm-go">Meet the network <span aria-hidden="true">&rarr;</span></span></span></a><a class="hm-card" href="#scheduling"><img src="img/p119.jpg" alt="Associates meeting in the lounge" loading="lazy" style="object-position:50% 40%"><span class="hm-body"><h3>Scheduling</h3><p>Book the CoBE lounge or set up time with an executive.</p><span class="hm-go">Book a time <span aria-hidden="true">&rarr;</span></span></span></a></div>
+<div class="hm-life"><h2 class="sec">Life at CoBE</h2><button type="button" id="hm-pause">Pause photos</button></div>
+<div class="hm-gal"><figure class="wide tall"><img src="img/p133.jpg" alt="CoBE Classic" loading="lazy" style="object-position:50% 35%"><figcaption>CoBE Classic</figcaption></figure><figure class="tall"><img src="img/p031.jpg" alt="Out on the water" loading="lazy" style="object-position:50% 65%"><figcaption>Out on the water</figcaption></figure><figure class="tall"><img src="img/p153.jpg" alt="Chauncey at the Classic" loading="lazy" style="object-position:50% 45%"><figcaption>Chauncey at the Classic</figcaption></figure><figure class="wide"><img src="img/p148.jpg" alt="Topgolf night" loading="lazy" style="object-position:50% 35%"><figcaption>Topgolf night</figcaption></figure><figure class="wide"><img src="img/p130.jpg" alt="Volunteering with Habitat" loading="lazy" style="object-position:50% 60%"><figcaption>Volunteering with Habitat</figcaption></figure><figure class=""><img src="img/p140.jpg" alt="On the course" loading="lazy" style="object-position:50% 35%"><figcaption>On the course</figcaption></figure><figure class=""><img src="img/p149.jpg" alt="CoBE Open" loading="lazy" style="object-position:50% 25%"><figcaption>CoBE Open</figcaption></figure><figure class=""><img src="img/p125.jpg" alt="Media day" loading="lazy" style="object-position:50% 12%"><figcaption>Media day</figcaption></figure><figure class=""><img src="img/p122.jpg" alt="Between meetings" loading="lazy" style="object-position:50% 50%"><figcaption>Between meetings</figcaption></figure></div>
 </section>
 
 <style>
@@ -591,6 +646,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;
 footer h2{font:700 36px/44px var(--serif);margin:0 0 6px}
 footer p{margin:0;font-size:14px;opacity:.9}
 footer a{color:#fff;font-weight:700;margin-right:18px}
+footer .wrap>div{min-width:0;max-width:100%}footer .wrap>div:last-child{display:flex;flex-wrap:wrap;gap:4px 0}
 </style>
 <div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pw-t"><form id="pw-f"><h3 id="pw-t">Enter the passcode</h3><p>These files are for the CoBE team. Ask a team lead if you need the passcode.</p><input id="pw-i" type="password" autocomplete="off" inputmode="text" aria-label="Passcode"><div class="pw-err" id="pw-e" role="alert"></div><div class="pw-row"><button class="pw-go" id="pw-b" type="submit">Unlock</button><button class="pw-x" id="pw-c" type="button">Cancel</button></div></form></div>
 <footer><div class="wrap"><div><h2>The CoBE Institute</h2><p>Wall College of Business, Coastal Carolina University. Internal resource hub for CoBE associates.</p><p class="ft-note">This page is for internal use only. Clients, partners and anyone outside CoBE, please visit our <a href="https://www.coastal.edu/cobe/" target="_blank" rel="noopener">official CoBE Institute page</a>.</p></div><div><a href="#home">Home</a><a href="#resources">Resources</a><a href="#scheduling">Scheduling</a></div></div></footer>
@@ -623,7 +679,7 @@ function route(){
   let h=(location.hash||'#home').slice(1);if(h==='contacts'||h==='alumni'){location.hash='#network';return}const k=NAMES[h]?h:'home';
   $$('main .view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
   $$('#nav a').forEach(a=>a.removeAttribute('aria-current'));
-  const SECC={cycle:'#006F71',industry:'#9E7750',team:'#00494B'};const nk=SECC[k]?'resources':k;$$('#nav>li>a').forEach(a=>{if(a.getAttribute('href')==='#'+nk)a.setAttribute('aria-current','page')});const hero=document.querySelector('.hero');if(SECC[k]){hero.dataset.sec=k;hero.style.setProperty('--sc',SECC[k])}else{delete hero.dataset.sec}
+  const SECC={cycle:'#006F71',industry:'#9E7750',team:'#00494B'};const nk=SECC[k]?'resources':k;$$('#nav>li>a').forEach(a=>{if(a.getAttribute('href')==='#'+nk)a.setAttribute('aria-current','page')});const hero=document.querySelector('.hero');hero.classList.toggle('home',k==='home');if(SECC[k]){hero.dataset.sec=k;hero.style.setProperty('--sc',SECC[k])}else{delete hero.dataset.sec}
   (function(){const u=document.getElementById('nav'),a=u&&u.querySelector('[aria-current="page"]');if(!u||!a)return;u.scrollTo({left:Math.max(0,a.offsetLeft-(u.clientWidth-a.offsetWidth)/2),behavior:'smooth'})})();
   $('#title').textContent=NAMES[k];
   $('#crumbs').innerHTML='Home<span>/</span>CoBE Institute<span>/</span>Resource Hub'+(k==='home'?'':SECC[k]?'<span>/</span><a href="#resources" style="color:inherit;text-decoration:none">Resources</a><span>/</span><b class="sc">'+NAMES[k]+'</b>':'<span>/</span>'+NAMES[k]);
@@ -676,7 +732,7 @@ $('#rs-land').innerHTML=SEC3.map(s=>`<a class="rs-sq" href="#${s.k}" style="--sc
 /* subtle motion: reveal cards as they scroll into view */
 (function(){
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const SEL='.rs-sq,.rs-card,.rs-soon,#v-home .card,#v-projects .card,.cy-step,.cy-box,.pc';
+  const SEL='.rs-sq,.rs-card,.rs-soon,#v-home .hm-card,#v-home .hm-gal figure,#v-projects .card,.cy-step,.cy-box,.pc';
   const io=new IntersectionObserver(es=>{
     const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
     v.forEach((e,i)=>{e.target.style.animationDelay=Math.min(i,8)*70+'ms';e.target.classList.add('in');io.unobserve(e.target);
@@ -1160,6 +1216,41 @@ const HOURS_URL='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=a4Ufv_
 if(HOURS_URL){a.href=HOURS_URL;a.target='_blank'}else{a.classList.add('pending');a.title='Link coming soon';a.addEventListener('click',e=>e.preventDefault())}})();
 renderCy();renderEvents();netInit();route();
 (function(){const u=document.getElementById('nav');if(!u)return;const w=u.parentNode,f=()=>w.classList.toggle('end',u.scrollLeft+u.clientWidth>=u.scrollWidth-6);u.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,60);setTimeout(f,700)})();
+
+
+(function(){
+  const P=[["img/g/g144.jpg","CoBE Classic, Nov 2025",1.5],["img/g/g127.jpg","Media Photoshoot, Feb 2026",1.5],["img/g/g155.jpg","CoBE Classic, Nov 2026",1.5],["img/g/g143.jpg","CoBE Classic, Nov 2025",1.5],["img/g/g090.jpg","CoBE associates, Nov 2025",1.5],["img/g/g077.jpg","CoBE associates, Oct 2025",1.5],["img/g/g117.jpg","Media Photos, Sep 2026",0.67],["img/g/g126.jpg","Media Photoshoot, Feb 2026",0.8],["img/g/g114.jpg","Mentor Mixer, Sep 2026",0.67],["img/g/g154.jpg","CoBE Classic, Nov 2026",1.5],["img/g/g152.jpg","AGRU Photoshoot, Apr 2026",0.67],["img/g/g142.jpg","CoBE Classic, Nov 2025",1.5],["img/g/g150.jpg","CoBE Open, Apr 2026",0.8],["img/g/g035.jpg","CoBE associates, Sep 2025",1.67],["img/g/g049.jpg","CoBe Classic, Nov 2024",1.5],["img/g/g028.jpg","Football game, Oct 2024",0.75],["img/g/g111.jpg","Freshman Picnic, Sep 2026",0.67],["img/g/g002.jpg","Grand Strand Miracle Leagues volunteerin, Sep 2024",1.5],["img/g/g125.jpg","Media Photoshoot, Feb 2026",0.8],["img/g/g141.jpg","CoBE Classic, Nov 2025",1.5],["img/g/g153.jpg","CoBE Classic, Nov 2026",0.67],["img/g/g124.jpg","Media Photoshoot, Feb 2026",0.8],["img/g/g140.jpg","CoBE Classic, Nov 2025",1.5],["img/g/g004.jpg","10th Anniversary Benefit, Feb 2025",1.5],["img/g/g061.jpg","AGRU Final Presentation, Jun 2025",0.67],["img/g/g100.jpg","Candids Picture Day, Dec 2026",0.8],["img/g/g022.jpg","CoBE Christmas, Jan 2024",1.33],["img/g/g036.jpg","CoBE Classic Golf Tournament, Nov 2025",0.8],["img/g/g133.jpg","CoBE Classic, Nov 2023",1.5],["img/g/g134.jpg","CoBE Classic, Nov 2024",1.5],["img/g/g107.jpg","CoBE Classic, Nov 2026",1.5],["img/g/g013.jpg","CoBE Open PHOTOS, Apr 2026",0.8],["img/g/g051.jpg","CoBE associates, Apr 2025",0.67],["img/g/g045.jpg","CoBE associates, Jan 2023",0.67],["img/g/g048.jpg","CoBE associates, Jan 2024",1.5],["img/g/g096.jpg","CoBE associates, Jan 2026",0.8],["img/g/g089.jpg","CoBE associates, Nov 2025",1.5],["img/g/g075.jpg","CoBE associates, Oct 2025",1.5],["img/g/g023.jpg","EOY Celebration, Apr 2024",1.5],["img/g/g040.jpg","EOY Celebration, Dec 2026",0.67],["img/g/g132.jpg","End of Year Celebration, Apr 2026",1.5],["img/g/g015.jpg","Fall 22 Golf Tournament, Nov 2022",1.5],["img/g/g018.jpg","Football Concessions Photos, Sep 2023",1.33],["img/g/g066.jpg","Freshman Picnic, Sep 2025",1.5],["img/g/g080.jpg","Golf Lessons, Oct 2025",1.5],["img/g/g017.jpg","Graduation Spring 2023, Jun 2023",0.79],["img/g/g046.jpg","Group Images, Jan 2023",1.5],["img/g/g118.jpg","Group Photo, Sep 2026",1.65],["img/g/g130.jpg","Habitat Volunteer, Apr 2026",1.5],["img/g/g025.jpg","Kayak Day, May 2024",1.33],["img/g/g031.jpg","Kayaking, Apr 2025",0.75],["img/g/g012.jpg","Kiawah Company Visit, Dec 2025",1.5],["img/g/g116.jpg","Media Photos, Sep 2026",1.5],["img/g/g057.jpg","Media Photoshoot, Apr 2025",1.5],["img/g/g123.jpg","Media Photoshoot, Feb 2026",0.8],["img/g/g113.jpg","Mentor Mixer, Sep 2026",0.67],["img/g/g109.jpg","OK Day, Aug 2026",0.67],["img/g/g084.jpg","PAR Tasting Room Group Photo, Oct 2025",1.5],["img/g/g041.jpg","PGM Lesson 4 19 23, Dec 2026",1.33],["img/g/g014.jpg","Palmetto Pride, Dec 2026",1.19],["img/g/g042.jpg","Pelicans Game, Dec 2026",0.75],["img/g/g147.jpg","Pepsi Site Visit, Sep 2026",1.5],["img/g/g030.jpg","Pumpkin Carving Day, Oct 2024",0.75],["img/g/g085.jpg","Resume Workshop, Oct 2025",1.5],["img/g/g008.jpg","Sotheby s Visit, Sep 2025",1.5],["img/g/g146.jpg","Sotheby's Visit, Sep 2025",1.5],["img/g/g038.jpg","Taste of the Town, Nov 2025",1.5],["img/g/g094.jpg","Tidelands Health Final, Nov 2025",1.5],["img/g/g145.jpg","Tidelands Health Visit, Sep 2025",1.5],["img/g/g148.jpg","Topgolf, Jan 2026",1.5],["img/g/g070.jpg","Workshops, Sep 2025",1.5],["img/g/g139.jpg","CoBE Classic, Nov 2025",1.5],["img/g/g122.jpg","Media Photoshoot, Feb 2026",1.5],["img/g/g106.jpg","CoBE Classic, Nov 2026",1.5],["img/g/g138.jpg","CoBE Classic, Nov 2025",1.5],["img/g/g121.jpg","Media Photoshoot, Feb 2026",1.5],["img/g/g151.jpg","AGRU Photoshoot, Apr 2026",1.5],["img/g/g137.jpg","CoBE Classic, Nov 2025",1.5],["img/g/g149.jpg","CoBE Open, Apr 2026",0.8],["img/g/g007.jpg","CoBE associates, Sep 2025",1.5],["img/g/g003.jpg","CoBe Classic, Nov 2024",1.5],["img/g/g027.jpg","Football game, Oct 2024",0.75],["img/g/g110.jpg","Freshman Picnic, Sep 2026",0.67],["img/g/g001.jpg","Grand Strand Miracle Leagues volunteerin, Sep 2024",1.5],["img/g/g105.jpg","CoBE Classic, Nov 2026",1.5],["img/g/g088.jpg","CoBE associates, Nov 2025",1.5],["img/g/g074.jpg","CoBE associates, Oct 2025",1.5],["img/g/g115.jpg","Media Photos, Sep 2026",1.5],["img/g/g120.jpg","Media Photoshoot, Feb 2026",1.5],["img/g/g112.jpg","Mentor Mixer, Sep 2026",0.67],["img/g/g136.jpg","CoBE Classic, Nov 2025",0.67],["img/g/g104.jpg","CoBE Classic, Nov 2026",1.5],["img/g/g119.jpg","Media Photoshoot, Feb 2026",0.67],["img/g/g135.jpg","CoBE Classic, Nov 2025",1.5]];
+  const gal=document.querySelector('#v-home .hm-gal');if(!gal)return;
+  const btn=document.getElementById('hm-pause'),figs=[...gal.children];
+  const num=s=>(s.match(/(\d{3})\.jpg/)||[])[1];
+  const shown=figs.map(f=>num(f.querySelector('img').getAttribute('src')));
+  let queue=P.filter(p=>!shown.includes(num(p[0]))).sort(()=>Math.random()-.5);
+  let order=[],playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=false,busy=false,timer=0;
+  function label(){btn.textContent=playing?'Pause photos':'Play photos';}
+  function arm(){clearTimeout(timer);if(playing&&seen&&!document.hidden&&!busy)timer=setTimeout(swap,2200)}
+  function swap(){
+    if(!order.length)order=figs.map((f,i)=>i).sort(()=>Math.random()-.5);
+    const i=order.pop(),f=figs[i];
+    if(f.matches(':hover'))return arm();
+    const r=f.getBoundingClientRect(),tall=r.width<r.height;
+    let k=queue.findIndex(p=>(p[2]<1)===tall);if(k<0)k=0;
+    const p=queue.splice(k,1)[0],im=new Image();
+    busy=true;
+    im.onload=()=>{
+      const old=f.querySelector('img'),was=old.getAttribute('src'),cap=f.querySelector('figcaption');
+      im.alt=p[1];im.className='in';im.style.objectPosition='50% 30%';
+      old.after(im);im.getBoundingClientRect();im.classList.remove('in');
+      cap.textContent=p[1];
+      setTimeout(()=>{old.remove();const n=num(was);const back=P.find(q=>num(q[0])===n);if(back)queue.push(back);busy=false;arm()},950);
+    };
+    im.onerror=()=>{busy=false;arm()};
+    im.src=p[0];
+  }
+  btn.onclick=()=>{playing=!playing;label();arm()};
+  document.addEventListener('visibilitychange',arm);
+  new IntersectionObserver(es=>{seen=es[0].isIntersecting;arm()},{threshold:.15}).observe(gal);
+  label();
+})();
 </script>
 </body>
 </html>
